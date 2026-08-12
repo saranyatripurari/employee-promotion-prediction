@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Promotion Prediction | ML Dashboard</title>
+    <meta name="description" content="Predict employee promotion likelihood using machine learning. Enter employee details to get an instant prediction.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Background decorations -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <div class="page-wrapper">
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
+            <div class="header-text">
+                <h1>Employee Promotion Prediction</h1>
+            </div>
+        </header>
+
+        <!-- Form Card -->
+        <div class="form-card">
+
+            <!-- Section 1: Employee Information -->
+            <div class="section-title">
+                <span class="section-num">01</span>
+                <span>Employee Information</span>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field-group">
+                    <label for="department">Department</label>
+                    <div class="select-wrapper">
+                        <select id="department">
+                            <option value="">— Select Department —</option>
+                            <option value="Analytics">Analytics</option>
+                            <option value="Finance">Finance</option>
+                            <option value="HR">HR</option>
+                            <option value="Legal">Legal</option>
+                            <option value="Operations">Operations</option>
+                            <option value="Procurement">Procurement</option>
+                            <option value="R&D">R&D</option>
+                            <option value="Sales & Marketing">Sales & Marketing</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                    <span class="field-error" id="err-department"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="region">Region</label>
+                    <div class="select-wrapper">
+                        <select id="region">
+                            <option value="">— Select Region —</option>
+                            <option value="region_1">Region 1</option>
+                            <option value="region_2">Region 2</option>
+                            <option value="region_3">Region 3</option>
+                            <option value="region_4">Region 4</option>
+                            <option value="region_5">Region 5</option>
+                            <option value="region_6">Region 6</option>
+                            <option value="region_7">Region 7</option>
+                            <option value="region_8">Region 8</option>
+                            <option value="region_9">Region 9</option>
+                            <option value="region_10">Region 10</option>
+                            <option value="region_11">Region 11</option>
+                            <option value="region_12">Region 12</option>
+                            <option value="region_13">Region 13</option>
+                            <option value="region_14">Region 14</option>
+                            <option value="region_15">Region 15</option>
+                            <option value="region_16">Region 16</option>
+                            <option value="region_17">Region 17</option>
+                            <option value="region_18">Region 18</option>
+                            <option value="region_19">Region 19</option>
+                            <option value="region_20">Region 20</option>
+                            <option value="region_21">Region 21</option>
+                            <option value="region_22">Region 22</option>
+                            <option value="region_23">Region 23</option>
+                            <option value="region_24">Region 24</option>
+                            <option value="region_25">Region 25</option>
+                            <option value="region_26">Region 26</option>
+                            <option value="region_27">Region 27</option>
+                            <option value="region_28">Region 28</option>
+                            <option value="region_29">Region 29</option>
+                            <option value="region_30">Region 30</option>
+                            <option value="region_31">Region 31</option>
+                            <option value="region_32">Region 32</option>
+                            <option value="region_33">Region 33</option>
+                            <option value="region_34">Region 34</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                    <span class="field-error" id="err-region"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="education">Education Level</label>
+                    <div class="select-wrapper">
+                        <select id="education">
+                            <option value="">— Select Education —</option>
+                            <option value="Bachelor's">Bachelor's</option>
+                            <option value="Master's & above">Master's & above</option>
+                            <option value="Below Secondary">Below Secondary</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                    <span class="field-error" id="err-education"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="gender">Gender</label>
+                    <div class="select-wrapper">
+                        <select id="gender">
+                            <option value="">— Select Gender —</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                    <span class="field-error" id="err-gender"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="recruitment_channel">Recruitment Channel</label>
+                    <div class="select-wrapper">
+                        <select id="recruitment_channel">
+                            <option value="">— Select Channel —</option>
+                            <option value="Sourcing">Sourcing</option>
+                            <option value="Referred">Referred</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                    <span class="field-error" id="err-recruitment_channel"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="awards_won">Awards Won</label>
+                    <div class="select-wrapper">
+                        <select id="awards_won">
+                            <option value="0">No</option>
+                            <option value="1">Yes</option>
+                        </select>
+                        <span class="select-arrow">▾</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Section 2: Performance & Experience -->
+            <div class="section-title" style="margin-top: 2rem;">
+                <span class="section-num">02</span>
+                <span>Performance &amp; Experience</span>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="field-group">
+                    <label for="no_of_trainings">Number of Trainings <span class="hint">(1 – 5)</span></label>
+                    <input type="number" id="no_of_trainings" placeholder="e.g. 2" min="1" max="5" step="1">
+                    <span class="field-error" id="err-no_of_trainings"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="age">Age <span class="hint">(20 – 60)</span></label>
+                    <input type="number" id="age" placeholder="e.g. 32" min="20" max="60" step="1">
+                    <span class="field-error" id="err-age"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="previous_year_rating">Previous Year Rating <span class="hint">(1 – 5)</span></label>
+                    <input type="number" id="previous_year_rating" placeholder="e.g. 4" min="1" max="5" step="1">
+                    <span class="field-error" id="err-previous_year_rating"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="length_of_service">Length of Service <span class="hint">(years, 1 – 37)</span></label>
+                    <input type="number" id="length_of_service" placeholder="e.g. 5" min="1" max="37" step="1">
+                    <span class="field-error" id="err-length_of_service"></span>
+                </div>
+
+                <div class="field-group full-width">
+                    <label for="avg_training_score">Avg Training Score <span class="hint">(39 – 99)</span></label>
+                    <input type="number" id="avg_training_score" placeholder="e.g. 65" min="39" max="99" step="1">
+                    <div class="score-bar-track">
+                        <div class="score-bar-fill" id="score-bar-fill"></div>
+                    </div>
+                    <span class="field-error" id="err-avg_training_score"></span>
+                </div>
+
+            </div>
+
+            <!-- Global error display -->
+            <div class="global-error" id="global-error"></div>
+
+            <!-- Submit -->
+            <button class="predict-btn" id="predict-btn" onclick="predictPromotion()">
+                <span class="btn-text">Predict Promotion</span>
+                <span class="btn-loader" id="btn-loader">
+                    <span class="spinner"></span> Predicting...
+                </span>
+            </button>
+
+        </div><!-- /form-card -->
+
+    </div><!-- /page-wrapper -->
+
+    <!-- Result Modal Overlay -->
+    <div class="result-overlay" id="result-overlay" onclick="closeResult(event)">
+        <div class="result-modal" id="result-modal">
+            <button class="modal-close" onclick="closeResultBtn()">✕</button>
+
+            <div class="result-badge" id="result-badge">
+                <span class="result-icon" id="result-icon"></span>
+            </div>
+
+            <div class="result-label" id="result-label"></div>
+            <div class="result-sub" id="result-sub"></div>
+
+            <!-- Employee summary -->
+            <div class="summary-grid" id="summary-grid"></div>
+
+            <button class="predict-again-btn" onclick="closeResultBtn()">← Predict Again</button>
+        </div>
+    </div>
+
+    <script>
+    // ──────────────────────────────────────────────────────────────────────────
+    // Validation rules — must match backend VALIDATION_RULES
+    // ──────────────────────────────────────────────────────────────────────────
+    const RULES = {
+        age:                  { min: 20,   max: 60,   label: "Age" },
+        no_of_trainings:      { min: 1,    max: 5,    label: "Number of Trainings" },
+        previous_year_rating: { min: 1,    max: 5,    label: "Previous Year Rating" },
+        length_of_service:    { min: 1,    max: 37,   label: "Length of Service" },
+        avg_training_score:   { min: 39,   max: 99,   label: "Avg Training Score" },
+    };
+
+    const REQUIRED_SELECTS = [
+        { id: "department",         label: "Department" },
+        { id: "region",             label: "Region" },
+        { id: "education",          label: "Education" },
+        { id: "gender",             label: "Gender" },
+        { id: "recruitment_channel",label: "Recruitment Channel" },
+    ];
+
+    // ── Live score bar update ─────────────────────────────────────────────────
+    const scoreInput = document.getElementById("avg_training_score");
+    const scoreFill  = document.getElementById("score-bar-fill");
+    scoreInput.addEventListener("input", function() {
+        const val = parseFloat(this.value);
+        if (!isNaN(val) && val >= 39 && val <= 99) {
+            const pct = ((val - 39) / (99 - 39)) * 100;
+            scoreFill.style.width = pct + "%";
+            // Color gradient: low=red, mid=yellow, high=green
+            if (pct < 35) {
+                scoreFill.style.background = "linear-gradient(90deg, #e66465, #ff9966)";
+            } else if (pct < 65) {
+                scoreFill.style.background = "linear-gradient(90deg, #ff9966, #ffd700)";
+            } else {
+                scoreFill.style.background = "linear-gradient(90deg, #48cfad, #6c63ff)";
+            }
+        } else {
+            scoreFill.style.width = "0%";
+        }
+    });
+
+    function showError(id, msg) {
+        const el = document.getElementById("err-" + id);
+        if (el) { el.textContent = msg; el.style.display = msg ? "block" : "none"; }
+    }
+
+    function clearErrors() {
+        document.querySelectorAll(".field-error").forEach(el => {
+            el.textContent = "";
+            el.style.display = "none";
+        });
+        const ge = document.getElementById("global-error");
+        ge.textContent = "";
+        ge.style.display = "none";
+    }
+
+    function showGlobalError(msg) {
+        const ge = document.getElementById("global-error");
+        ge.textContent = msg;
+        ge.style.display = "block";
+    }
+
+    function validateForm() {
+        clearErrors();
+        let valid = true;
+
+        // Validate dropdowns
+        REQUIRED_SELECTS.forEach(({ id, label }) => {
+            const val = document.getElementById(id).value;
+            if (!val) {
+                showError(id, `Please select a ${label}.`);
+                valid = false;
+            }
+        });
+
+        // Validate numeric inputs
+        let ageVal = null;
+        let serviceVal = null;
+
+        Object.entries(RULES).forEach(([field, rule]) => {
+            const el = document.getElementById(field);
+            const raw = el.value.trim();
+            if (raw === "") {
+                showError(field, `${rule.label} is required.`);
+                valid = false;
+                return;
+            }
+            const val = parseFloat(raw);
+            if (isNaN(val)) {
+                showError(field, `${rule.label} must be a number.`);
+                valid = false;
+            } else if (val < rule.min || val > rule.max) {
+                showError(field, `${rule.label} must be between ${rule.min} and ${rule.max}.`);
+                valid = false;
+            } else {
+                if (field === "age") ageVal = val;
+                if (field === "length_of_service") serviceVal = val;
+            }
+        });
+
+        // Validate Age vs Length of Experience
+        if (ageVal !== null && serviceVal !== null) {
+            if (serviceVal >= ageVal) {
+                showError("length_of_service", `Length of service (${serviceVal} yrs) cannot be equal to or greater than age (${ageVal} yrs).`);
+                valid = false;
+            } else if ((ageVal - serviceVal) < 15) {
+                showError("length_of_service", `Length of service (${serviceVal} yrs) is impossible for age (${ageVal} yrs). Minimum working age is 15.`);
+                valid = false;
+            }
+        }
+
+        return valid;
+    }
+
+    function predictPromotion() {
+        if (!validateForm()) return;
+
+        const btn = document.getElementById("predict-btn");
+        const btnText = btn.querySelector(".btn-text");
+        const btnLoader = document.getElementById("btn-loader");
+        btnText.style.display = "none";
+        btnLoader.style.display = "inline-flex";
+        btn.disabled = true;
+
+        const formData = {
+            department:           document.getElementById("department").value,
+            region:               document.getElementById("region").value,
+            education:            document.getElementById("education").value,
+            gender:               document.getElementById("gender").value,
+            recruitment_channel:  document.getElementById("recruitment_channel").value,
+            awards_won:           document.getElementById("awards_won").value,
+            no_of_trainings:      document.getElementById("no_of_trainings").value,
+            age:                  document.getElementById("age").value,
+            previous_year_rating: document.getElementById("previous_year_rating").value,
+            length_of_service:    document.getElementById("length_of_service").value,
+            avg_training_score:   document.getElementById("avg_training_score").value,
+        };
+
+        fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(formData)
+        })
+        .then(r => r.json())
+        .then(data => {
+            btnText.style.display = "inline";
+            btnLoader.style.display = "none";
+            btn.disabled = false;
+
+            if (data.error) {
+                showGlobalError("⚠ " + data.error);
+                return;
+            }
+            showResult(data);
+        })
+        .catch(err => {
+            btnText.style.display = "inline";
+            btnLoader.style.display = "none";
+            btn.disabled = false;
+            showGlobalError("Network error. Please try again.");
+        });
+    }
+
+    function showResult(data) {
+        const promoted = data.prediction === 1;
+        const badge    = document.getElementById("result-badge");
+        const icon     = document.getElementById("result-icon");
+        const label    = document.getElementById("result-label");
+        const sub      = document.getElementById("result-sub");
+        const overlay  = document.getElementById("result-overlay");
+
+        badge.className = "result-badge " + (promoted ? "badge-promoted" : "badge-not-promoted");
+        icon.textContent  = promoted ? "✓" : "✕";
+        label.textContent = promoted ? "PROMOTED" : "NOT PROMOTED";
+        sub.textContent   = promoted
+            ? "This employee shows strong promotion potential."
+            : "This employee may not be ready for promotion yet.";
+        label.className   = "result-label " + (promoted ? "label-promoted" : "label-not-promoted");
+
+        // Summary grid — show ALL features
+        const s = data.input_summary || {};
+        const summaryEl = document.getElementById("summary-grid");
+        summaryEl.innerHTML = `
+            <div class="summary-item"><span class="s-label">Department</span><span class="s-val">${s.department || "—"}</span></div>
+            <div class="summary-item"><span class="s-label">Region</span><span class="s-val">${s.region || "—"}</span></div>
+            <div class="summary-item"><span class="s-label">Education</span><span class="s-val">${s.education || "—"}</span></div>
+            <div class="summary-item"><span class="s-label">Gender</span><span class="s-val">${s.gender || "—"}</span></div>
+            <div class="summary-item"><span class="s-label">Recruitment</span><span class="s-val">${s.recruitment_channel || "—"}</span></div>
+            <div class="summary-item"><span class="s-label">Awards</span><span class="s-val">${s.awards_won == 1 ? "Yes 🏆" : "No"}</span></div>
+            <div class="summary-item"><span class="s-label">Trainings</span><span class="s-val">${s.no_of_trainings || "—"}</span></div>
+            <div class="summary-item"><span class="s-label">Age</span><span class="s-val">${s.age || "—"} yrs</span></div>
+            <div class="summary-item"><span class="s-label">Rating</span><span class="s-val">${s.previous_year_rating || "—"} / 5</span></div>
+            <div class="summary-item"><span class="s-label">Experience</span><span class="s-val">${s.length_of_service || "—"} yrs</span></div>
+            <div class="summary-item full-width"><span class="s-label">Avg Training Score</span><span class="s-val">${s.avg_training_score || "—"} / 99</span></div>
+        `;
+
+        overlay.style.display = "flex";
+        setTimeout(() => overlay.classList.add("visible"), 10);
+    }
+
+    function closeResult(e) {
+        if (e.target === document.getElementById("result-overlay")) closeResultBtn();
+    }
+
+    function closeResultBtn() {
+        const overlay = document.getElementById("result-overlay");
+        overlay.classList.remove("visible");
+        setTimeout(() => {
+            overlay.style.display = "none";
+        }, 300);
+    }
+    </script>
+
+</body>
+</html>

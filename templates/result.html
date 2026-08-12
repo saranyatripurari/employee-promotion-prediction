@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result | Employee Promotion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+
+    <div class="page-wrapper" style="display:flex;align-items:center;justify-content:center;min-height:80vh;">
+        <div class="result-modal" style="position:static;animation:fadeUp 0.5s ease both;max-width:460px;width:100%;">
+            <div class="result-badge {% if prediction == 1 %}badge-promoted{% else %}badge-not-promoted{% endif %}">
+                {% if prediction == 1 %}✓{% else %}✕{% endif %}
+            </div>
+            <div class="result-label {% if prediction == 1 %}label-promoted{% else %}label-not-promoted{% endif %}">
+                {% if prediction == 1 %}PROMOTED{% else %}NOT PROMOTED{% endif %}
+            </div>
+            <div class="result-sub">
+                {% if prediction == 1 %}
+                    This employee shows strong promotion potential.
+                {% else %}
+                    This employee may not be ready for promotion yet.
+                {% endif %}
+            </div>
+            <a href="/" class="predict-again-btn" style="display:block;text-decoration:none;text-align:center;margin-top:1.5rem;">← Predict Again</a>
+        </div>
+    </div>
+</body>
+</html>
