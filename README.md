@@ -113,5 +113,3 @@ Email: saranyatripurari@gmail.com
 GitHub:
 https://github.com/saranyatripurari
 
-LinkedIn:
-https://www.linkedin.com/in/saranyatripurari
