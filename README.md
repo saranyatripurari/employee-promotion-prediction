@@ -103,3 +103,15 @@ pip install -r requirements.txt
 python app.py
 7. Open in browser
 http://127.0.0.1:5000
+
+## Author
+
+Saranya Tripurari
+
+Email: saranyatripurari@gmail.com
+
+GitHub:
+https://github.com/saranyatripurari
+
+LinkedIn:
+https://www.linkedin.com/in/saranyatripurari
